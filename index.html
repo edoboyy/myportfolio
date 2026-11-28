@@ -1944,7 +1944,8 @@
                 </div>
                 <form class="contact-form reveal" id="contactForm">
                     <input type="text" name="name" placeholder="Full Name" required>
-                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                    <input type="email" name="email" placeholder="Email Address (Optional)">
                     <textarea name="message" rows="6" placeholder="Project Details" required></textarea>
                     <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
                         Send Message
@@ -1992,6 +1993,7 @@
 
             const formData = new FormData(contactForm);
             const fullName = (formData.get('name') || '').toString().trim();
+            const phoneNumber = (formData.get('phone') || '').toString().trim();
             const emailAddress = (formData.get('email') || '').toString().trim();
             const projectDetails = (formData.get('message') || '').toString().trim();
             const submittedAt = new Date().toLocaleString('en-US', {
@@ -2001,12 +2003,14 @@
 
             const templateParams = {
                 name: fullName,
+                phone: phoneNumber,
                 email: emailAddress,
                 reply_to: emailAddress,
                 user_name: fullName,
+                user_phone: phoneNumber,
                 user_email: emailAddress,
                 time: submittedAt,
-                message: `Email: ${emailAddress}\n\nProject Details:\n${projectDetails}`
+                message: `Phone: ${phoneNumber}\nEmail: ${emailAddress || 'Not provided'}\n\nProject Details:\n${projectDetails}`
             };
 
             emailjs.send('service_6t879e8', 'template_3dd72ud', templateParams)
