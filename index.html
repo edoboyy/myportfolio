@@ -1943,8 +1943,8 @@
                     </div>
                 </div>
                 <form class="contact-form reveal" id="contactForm">
-                    <input type="text" name="user_name" placeholder="Full Name" required>
-                    <input type="email" name="user_email" placeholder="Email Address" required>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
                     <textarea name="message" rows="6" placeholder="Project Details" required></textarea>
                     <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
                         Send Message
@@ -1990,7 +1990,26 @@
             status.style.color = 'var(--text-muted)';
             status.textContent = 'CONNECTING TO SERVER...';
 
-            emailjs.sendForm('service_6t879e8', 'template_3dd72ud', contactForm)
+            const formData = new FormData(contactForm);
+            const fullName = (formData.get('name') || '').toString().trim();
+            const emailAddress = (formData.get('email') || '').toString().trim();
+            const projectDetails = (formData.get('message') || '').toString().trim();
+            const submittedAt = new Date().toLocaleString('en-US', {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
+            const templateParams = {
+                name: fullName,
+                email: emailAddress,
+                reply_to: emailAddress,
+                user_name: fullName,
+                user_email: emailAddress,
+                time: submittedAt,
+                message: `Email: ${emailAddress}\n\nProject Details:\n${projectDetails}`
+            };
+
+            emailjs.send('service_6t879e8', 'template_3dd72ud', templateParams)
                 .then(() => {
                     status.style.color = 'var(--accent)';
                     status.textContent = 'MESSAGE SENT SUCCESSFULLY!';
